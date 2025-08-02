@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chandu Elevators – Professional Elevator Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;700&display=swap" rel="stylesheet" />   <!--BG-->
+<style>
+:root {
+  --brand-blue: #021a42;
+  --gold: #ffe200;
+  --hero-grad: linear-gradient(135deg, #002244DD 65%, #ffd70088 100%);
+}
+html, body {height:100%;}
+body {
+  min-height:100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  line-height: 1.6;
+  
+  
+  background:
+  linear-gradient(120deg, rgba(255,255,255,0.13), rgba(98,120,160,0.20)),
+  /* url('https://media.istockphoto.com/id/1129876766/vector/people-elevator-business-center-hall-office-walking-and-standing-characters-weekday-life.jpg?s=612x612&w=0&k=20&c=XFQdYvMNGspV6Cm-gUEmRZQ3aPN5xMTQB_5u-CorwxE=') no-repeat center center fixed; */
+    url('https://media.istockphoto.com/id/153756997/photo/modern-office-building-and-elevators.jpg?s=612x612&w=0&k=20&c=JPMjSLzcl9f1QC0P8Z6Wrx2qAnhqHCxg8E721So5Db0=') no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+}
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.09) 44%,rgba(255,255,255,0.13) 100%);
+  pointer-events:none;
+  z-index:0;
+  mix-blend-mode: screen;
+}
+header {
+  background: rgba(2,26,66,0.93);
+  position: sticky; top:0; z-index:10;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.19);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1200px; margin: 0 auto; padding: 0.7em 1.2em;
+}
+.logo-section {
+  display: flex; align-items: center; gap: 0.7em;
+}
+.logo-img {
+  width: 42px; height: 42px; object-fit: contain;
+  border-radius: 8px; background: #fff; border: 2px solid #dde;
+}
+.site-name { color:white;font-size:1.5rem;font-weight:700;letter-spacing:0.05em;text-decoration:none;white-space:nowrap;line-height:1; }
+#navbar-menu { list-style: none; display: flex; align-items: center; margin: 0; }
+#navbar-menu > li { position:relative; }
+#navbar-menu > li > button.dropdown-toggle {
+  cursor:pointer;font-size:1rem;font-weight:600;color:white;background:none;border:none;
+  padding:0.38em 0.7em;border-radius:5px;display:flex;align-items:center;line-height:1;gap:0.3em;
+  transition:background 0.18s, color 0.18s;
+}
+#navbar-menu > li > button.dropdown-toggle:hover,
+#navbar-menu > li > button.dropdown-toggle[aria-expanded="true"] {
+  background: var(--gold); color: var(--brand-blue);
+}
+#navbar-menu > li > button .chevron {font-size:1.1em; user-select:none;}
+.dropdown-menu {
+  display: none; position: absolute; top: 110%; right: 0; background: var(--brand-blue);
+  border-radius: 9px; box-shadow: 0 8px 20px rgba(0,0,0,0.13);
+  min-width: 220px; padding: 0.6em 0; z-index: 1200;
+}
+.dropdown-menu.show {display:block; animation:fadein .14s;}
+@keyframes fadein {from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.dropdown-menu a, .dropdown-menu button.sub-dropdown-toggle {
+  color:#fff;display:block;padding:0.7em 1.3em;font-size:1rem;font-weight:500;
+  text-decoration:none;white-space:nowrap;background:none;border:none;cursor:pointer;width:100%;text-align:left;border-radius:6px;line-height:1.2;
+}
+.dropdown-menu a:hover,.dropdown-menu button.sub-dropdown-toggle:hover{background:var(--gold);color:var(--brand-blue);}
+.sub-dropdown-menu {display:none;position:static;background:var(--brand-blue);border-radius:0 0 9px 9px;box-shadow:none;padding-left:1em;margin-top:0.2em;}
+.sub-dropdown-menu.show{display:block;}
+.nav-toggle{display:none;background:none;border:none;color:#fff;font-size:2.4rem;cursor:pointer;margin-left:1em;line-height:1;align-self:center;}
+@media (max-width:900px) {
+  .nav-inner {flex-wrap:nowrap;}
+  #navbar-menu {width:auto;margin-left:auto;}
+  .dropdown-menu{position:static;min-width:unset;box-shadow:none;background:#022669;}
+}
+@media (max-width:600px){
+  .logo-img{width:32px;height:32px;}.site-name{font-size:1.17rem;}
+}
+.hero {
+  background: var(--hero-grad);
+  color: white;
+  text-align:center;
+  padding: 5em 1em 5em 1em;
+  border-radius: 0 0 40px 40px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.17);
+  margin-bottom:2em;
+  text-shadow: 0 2px 16px #222b;
+}
+.hero h1{font-size:3.2rem;margin-bottom:0.4em;font-weight:700;letter-spacing:0.03em;}
+.hero p{font-size:1.3rem;max-width:700px;margin:0 auto 1.7em auto;font-weight:500;line-height:1.4;}
+.btn-primary {background:var(--gold);color:var(--brand-blue);font-weight:700;font-size:1.15rem;padding:0.9em 2.8em;border:none;
+  border-radius:30px;cursor:pointer;box-shadow: 0 4px 12px rgba(255,226,0,0.5);transition:background 0.3s ease;text-decoration:none;display:inline-block;user-select:none;}
+.btn-primary:hover {background:#ffcc00;}
+section h2{text-align:center; font-size:2.6rem; margin-bottom:1.2em; color:var(--brand-blue);}
+.about-us p, .privacy-policy p {max-width:800px; margin:0 auto 1.4em; font-size:1.1rem; text-align:center; color:#e9e9e9;}
+.carousel-wrapper{position:relative;max-width:1100px;margin:0 auto 3em auto;padding:0 1em;}
+.carousel{display:flex;overflow-x:auto;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;gap:1.6em;padding-bottom:0.5em;scrollbar-width:none;}
+.carousel::-webkit-scrollbar{display:none;}
+.service-card {
+  flex: 0 0 290px; background:rgba(255,255,255,0.97); box-shadow:0 3px 15px rgba(0,0,0,0.08);
+  border-radius:14px; padding:2em 1.5em;text-align:center;user-select:none;cursor:grab;transition:transform 0.3s;position:relative;overflow:hidden;
+}
+.service-card img {position:absolute;top:24px;left:0;right:0;margin:auto;opacity:0.88;width:120px;height:120px;z-index:1;pointer-events:none;filter:drop-shadow(0 6px 24px #9993);}
+.service-card h3{color:var(--brand-blue);margin-top:112px;margin-bottom:1em;font-size:1.25rem;font-weight:700;position:relative;}
+.service-card p{color:#444;font-size:0.97rem;line-height:1.4;}
+.service-card:hover{transform:translateY(-7px);box-shadow:0 8px 25px rgba(0,0,0,0.13);}
+.testimonial-card {
+  flex: 0 0 300px;max-height: 270px; position:relative;display:flex;flex-direction:column;justify-content:center;
+  font-style:italic;color:#184c75;background:rgba(255,255,255,0.96);border-radius:14px;padding:1.8em 1.4em;box-shadow:0 3px 15px rgba(0,0,0,0.08);cursor:grab;user-select:none;transition:transform 0.3s;
+}
+.testimonial-card img {position:absolute;width:56px;height:56px;top:16px;right:14px;border-radius:100px;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px #0323;}
+.testimonial-card:hover{transform:translateY(-7px);}
+.testimonial-card::before {content:"“";font-size:2.8rem;color:var(--gold);position:absolute;top:12px;left:14px;}
+.testimonial-author{text-align:right;font-weight:600;color:var(--brand-blue);margin-top:1.4em;font-style:normal;font-size:0.96rem;}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);background:var(--gold);color:var(--brand-blue);
+  border-radius:50%;width:38px;height:38px;border:none;cursor:pointer;box-shadow:0 2px 10px rgba(255,226,0,0.5);font-size:1.5rem;font-weight:bold;user-select:none;z-index:20;transition:background 0.25s;}
+.carousel-arrow.left{left:-18px;} .carousel-arrow.right{right:-18px;}
+.carousel-arrow:hover{background:#ffcc00;}
+#contact {margin-bottom:2.5em;}
+#contact form {
+  max-width:410px; margin:0 auto; display:flex; flex-direction:column; gap:1em;
+  background:rgba(255,255,255,0.98); border-radius: 13px; box-shadow:0 2px 16px rgba(0,0,0,0.12);
+  padding:2.2em 1.5em 1.5em 1.5em;
+}
+#contact form input[type="text"], #contact form input[type="email"], #contact form input[type="tel"], #contact form textarea {
+  font-family:inherit; padding:0.9em 1em; font-size:1rem; border-radius:8px; border:1.5px solid #bbb;
+  resize:vertical; transition:border-color 0.3s; background:#fafbff;
+}
+#contact form input[type="text"]:focus, #contact form input[type="email"]:focus, #contact form input[type="tel"]:focus, #contact form textarea:focus {
+  border-color: var(--brand-blue); outline:none;
+}
+#contact form button{
+  background:var(--brand-blue); color:white; padding:1em;font-weight:700;font-size:1.09rem; border:none;border-radius:30px;cursor:pointer;transition:background 0.3s;margin-top:0.8em;
+}
+#contact form button:hover{background:#003366;}
+#form-message{text-align:center;margin-top:1em;font-weight:700;color:#207027;}
+.privacy-policy{max-width:800px;margin:0 auto 5em auto;padding:0 1em;}
+footer{background:rgba(2,26,66,0.95);color:var(--gold);text-align:center;padding:1.2em 1em;font-size:0.9rem;}
+footer a{color:var(--gold);text-decoration:none;margin:0 0.6em;}
+footer a:hover{color:#fff;}
+#video-popup {position: fixed;bottom: 20px;right: 20px;width: 320px;max-width: 90vw;aspect-ratio: 16/9;box-shadow: 0 6px 25px rgba(0,0,0,0.25);border-radius: 10px;overflow: hidden;background: #000;z-index: 1500;display: flex;flex-direction: column;}
+#video-popup header {background: var(--brand-blue);padding: 5px 10px;color: var(--gold);font-weight: 700;display: flex;justify-content: space-between;align-items: center;user-select: none;font-size: 0.95rem;}
+#video-popup header button {background: transparent; border: none; color: var(--gold); font-size: 1.3rem; font-weight:700;cursor:pointer;line-height:1;padding:0 3px 0 0;}
+#video-popup iframe {width: 100%; height: 100%; border: none;}
+#whatsapp-float {
+  position: fixed; bottom: 210px; right: 38px; width: 58px; height: 58px; z-index: 1601;
+  background: #4FCE5D; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 16px #0003; cursor: pointer; transition: box-shadow .25s;
+}
+#whatsapp-float img {width: 32px; height: 32px;}
+#whatsapp-float .close-btn {position: absolute; top: -8px; right: -8px; color:#fff; background:#093; border-radius:50%; border:none; width:23px; height:23px; font-weight: bold; font-size: 18px; cursor:pointer; box-shadow:0 1px 7px #0007; line-height:1;transition: background 0.19s;}
+#whatsapp-float .close-btn:hover {background:#222;}
+#wa-modal {position: fixed; bottom: 285px; right: 30px; max-width: 350px; width: 98vw; background: #fff; box-shadow: 0 8px 32px #1128; border-radius: 18px; padding: 1.3em 1em 1em 1em; z-index: 1800; display: none; flex-direction: column; align-items:center;}
+#wa-modal.active {display: flex;}
+#wa-modal .wa-modal-close{position: absolute; top: 10px; right: 20px; color:#18364a; background:none; border:none; font-size: 1.55rem; font-weight:bold; cursor:pointer;}
+#wa-modal label{ font-weight:600;margin-bottom:0.8em;}
+#wa-modal input[type="text"]{font-family:inherit;padding:0.68em 1em;font-size:1rem;border-radius:8px;border:1.2px solid #bbb;margin-bottom:1em;width:96%;}
+#wa-modal button#start-wa-chat{ background:#25D366;color:#fff;font-weight:700;border:none;border-radius:30px; padding:0.9em 1.7em;cursor:pointer;font-size:1.05rem;margin-top:.5em;}
+#wa-modal button#start-wa-chat:hover {background:#128c7e;}
+#wa-msg-preview {margin-bottom:.6em;color:#021a42;background:#eafbe5;width:100%;border-radius:6px;font-weight:500;padding:.35em 1em;display:none;}
+#wa-modal .wa-logo-large {width:48px;margin-top:-18px;margin-bottom:0.7em;}
+#enquiry-popup {position: fixed;top: 0; left: 0; right:0; bottom:0; background: rgba(0,0,0,0.62); display: none; justify-content: center; align-items: center; z-index: 1600;}
+#enquiry-popup.active {display: flex;}
+#enquiry-popup .popup-content {background: white; padding: 2.2em 2em 2.5em 2em; border-radius: 12px; max-width: 420px; width: 90%; position: relative; box-shadow: 0 8px 30px rgb(0 0 0 / 0.3); text-align: center;}
+#enquiry-popup .popup-content h3 {font-size: 1.7rem;margin-bottom: 1em;color: var(--brand-blue);}
+#enquiry-popup .popup-content form {display: flex; flex-direction: column; gap: 1em;}
+#enquiry-popup .popup-content form input[type="text"], #enquiry-popup .popup-content form input[type="email"], #enquiry-popup .popup-content form input[type="tel"], #enquiry-popup .popup-content form textarea {padding: 0.8em 1em; font-size: 0.95rem; border: 1.5px solid #bbb; border-radius: 7px; resize: vertical;}
+#enquiry-popup .popup-content form input[type="text"]:focus, #enquiry-popup .popup-content form input[type="email"]:focus, #enquiry-popup .popup-content form input[type="tel"]:focus, #enquiry-popup .popup-content form textarea:focus {border-color: var(--brand-blue);outline:none;}
+#enquiry-popup .popup-content form button {background: var(--brand-blue); color: white; padding: 1em; font-size: 1rem; border-radius: 30px; cursor: pointer; border: none;}
+#enquiry-popup .popup-content form button:hover {background: #003366;}
+#enquiry-popup .popup-close {position: absolute;right: 12px;top: 12px;font-size: 1.5rem;color: #bbbbbb;cursor: pointer;user-select: none;font-weight: 700;transition: color 0.2s;}
+#enquiry-popup .popup-close:hover {color: var(--brand-blue);}
+@media (max-width: 700px) {
+  .about-us p, .privacy-policy p {color: #efe;}
+  .carousel-arrow{display:none;}
+  #video-popup{width:92vw;max-width:98vw;}
+  #whatsapp-float {right:4vw;bottom:184px;}
+  #wa-modal{right:2vw;}
+  .hero{padding:3.5em 0.5em 2.5em 0.5em;}
+  #contact form {box-shadow: 0 0 10px rgba(0,0,0,0.13);padding: 1.2em 0.5em;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <div class="logo-section">
+      <img src="https://cdn-icons-png.flaticon.com/512/3076/3076787.png" alt="Chandu Elevators Logo" class="logo-img" />
+      <a href="#home" class="site-name">Chandu Elevators</a>
+    </div>
+    <button id="navbar-toggle" class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+    <nav aria-label="Primary navigation">
+      <ul id="navbar-menu" role="menubar">
+        <li>
+          <button class="dropdown-toggle" id="mainmenu-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="main-dropdown">
+            Menu <span class="chevron">&#x25BC;</span>
+          </button>
+          <ul id="main-dropdown" class="dropdown-menu" role="menu" aria-label="Main Menu">
+            <li><a href="#home" role="menuitem" tabindex="0">Home</a></li>
+            <li><a href="#about" role="menuitem" tabindex="-1">About</a></li>
+            <li>
+              <button class="dropdown-toggle sub" id="services-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="services-submenu">
+                Services <span class="chevron">&#x25B6;</span>
+              </button>
+              <ul id="services-submenu" class="sub-dropdown-menu dropdown-menu" role="menu" aria-label="Services Submenu">
+                <li><a href="#installation" role="menuitem" tabindex="-1">Installation</a></li>
+                <li><a href="#maintenance" role="menuitem" tabindex="-1">Maintenance</a></li>
+                <li><a href="#modernization" role="menuitem" tabindex="-1">Modernization</a></li>
+              </ul>
+            </li>
+            <li><a href="#testimonials" role="menuitem" tabindex="-1">Testimonials</a></li>
+            <li><a href="#contact" role="menuitem" tabindex="-1">Contact</a></li>
+            <li><a href="#privacy" role="menuitem" tabindex="-1">Privacy</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<section class="hero" id="home" tabindex="-1">
+  <h1>Reliable Elevator Solutions</h1>
+  <p>Your trusted partner in elevator installation, modernization, and maintenance.</p>
+  <a href="#contact" class="btn-primary">Get a Quote</a>
+</section>
+<section class="about-us" id="about" tabindex="-1">
+  <h2>About Us</h2>
+  <p>LiftUp Elevators has offered premium elevator products and services since 2002. Our certified technicians and engineers specialize in providing safe, efficient, and cost-effective elevator solutions for residential and commercial buildings.</p>
+  <p>We pride ourselves on delivering reliable, innovative, and customized elevator systems tailored to meet your building's unique needs.</p>
+</section>
+<section id="services" tabindex="-1" aria-label="Services Section">
+  <h2>Our Services</h2>
+  <div class="carousel-wrapper" aria-roledescription="carousel" aria-label="Elevator services carousel">
+    <button class="carousel-arrow left" aria-label="Scroll services left">&#8249;</button>
+    <div id="services-carousel" class="carousel" tabindex="0">
+      <article id="installation" class="service-card" role="group" aria-roledescription="slide" aria-label="Installation service">
+        <img src="https://cdn-icons-png.flaticon.com/512/3087/3087964.png" alt="Installation icon" />
+        <h3>Installation</h3>
+        <p>Custom elevator systems designed for any building, with professional installation by our expert team.</p>
+      </article>
+      <article id="maintenance" class="service-card" role="group" aria-roledescription="slide" aria-label="Maintenance service">
+        <img src="https://cdn-icons-png.flaticon.com/512/2930/2930207.png" alt="Maintenance icon" />
+        <h3>Maintenance</h3>
+        <p>24/7 round-the-clock maintenance and emergency repairs to keep elevators running safely and efficiently.</p>
+      </article>
+      <article id="modernization" class="service-card" role="group" aria-roledescription="slide" aria-label="Modernization service">
+        <img src="https://cdn-icons-png.flaticon.com/512/4075/4075450.png" alt="Modernization icon" />
+        <h3>Modernization</h3>
+        <p>Upgrade existing elevators with the latest technology, safety features, and designs.</p>
+      </article>
+      <article class="service-card" role="group" aria-roledescription="slide" aria-label="Consultation service">
+        <img src="https://cdn-icons-png.flaticon.com/512/2282/2282188.png" alt="Consultation icon" />
+        <h3>Consultation</h3>
+        <p>Professional guidance to assess building elevator needs and recommend optimal solutions.</p>
+      </article>
+      <article class="service-card" role="group" aria-roledescription="slide" aria-label="Emergency Repairs service">
+        <img src="https://cdn-icons-png.flaticon.com/512/2784/2784482.png" alt="Emergency icon" />
+        <h3>Emergency Repairs</h3>
+        <p>Fast response repair services available 24/7 to minimize downtime and enhance safety.</p>
+      </article>
+    </div>
+    <button class="carousel-arrow right" aria-label="Scroll services right">&#8250;</button>
+  </div>
+</section>
+<section id="testimonials" tabindex="-1" aria-label="Testimonials Section">
+  <h2>Client Testimonials</h2>
+  <div class="carousel-wrapper" aria-roledescription="carousel" aria-label="Client testimonials carousel">
+    <button class="carousel-arrow left" aria-label="Scroll testimonials left">&#8249;</button>
+    <div id="testimonials-carousel" class="carousel" tabindex="0">
+      <article class="testimonial-card" role="group" aria-roledescription="slide" aria-label="Testimonial 1">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client photo" />
+        <p>“LiftUp modernized our old elevator system efficiently and affordably. Highly recommended!”</p>
+        <div class="testimonial-author">– R. Mehra, Mumbai</div>
+      </article>
+      <article class="testimonial-card" role="group" aria-roledescription="slide" aria-label="Testimonial 2">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client photo" />
+        <p>“Professional and friendly team. Our elevators have had zero downtime since installation.”</p>
+        <div class="testimonial-author">– K. Singh, Delhi</div>
+      </article>
+      <article class="testimonial-card" role="group" aria-roledescription="slide" aria-label="Testimonial 3">
+        <img src="https://randomuser.me/api/portraits/men/71.jpg" alt="Client photo" />
+        <p>“Excellent service and quick response times. We trust LiftUp for all our elevator needs.”</p>
+        <div class="testimonial-author">– EcoBuild Corp, Bangalore</div>
+      </article>
+      <article class="testimonial-card" role="group" aria-roledescription="slide" aria-label="Testimonial 4">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Client photo" />
+        <p>“Their team is very knowledgeable and helpful — we highly recommend LiftUp Elevators.”</p>
+        <div class="testimonial-author">– N. Thomas, Chennai</div>
+      </article>
+    </div>
+    <button class="carousel-arrow right" aria-label="Scroll testimonials right">&#8250;</button>
+  </div>
+</section>
+<section id="contact" tabindex="-1">
+  <h2>Contact Us</h2>
+  <form id="contactForm" novalidate>
+    <input type="text" name="name" placeholder="Your Name" required minlength="2" aria-label="Your Name" />
+    <input type="email" name="email" placeholder="Your Email" required aria-label="Your Email" />
+    <input type="tel" name="phone" placeholder="Your Phone Number" required pattern="^\d{10}$" maxlength="10" minlength="10" aria-label="Your Phone Number" />
+    <textarea name="message" rows="4" placeholder="Your Message" required minlength="10" aria-label="Your Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <div id="form-message" role="alert" aria-live="polite" style="margin-top: 1em;"></div>
+</section>
+<section id="privacy" class="privacy-policy" tabindex="-1">
+  <h2>Privacy Policy</h2>
+  <p>Your privacy is important to us. LiftUp Elevators only collects necessary contact information to respond to your inquiries and provide services.</p>
+  <p>We do not share your personal data with third parties except as required by law. For any questions or requests regarding your personal data, please <a href="https://busagani.netlify.app/">contact us</a>.</p>
+</section>
+<footer>
+  <div>
+    <a href="#privacy">Privacy Policy</a> |
+    <a href="#about">About</a> |
+    <a href="#contact">Contact</a>
+  </div>
+  <p>&copy; 2025 Chandu Elevators. All rights reserved.</p>
+</footer>
+<!-- Video popup bottom-right -->
+<div id="video-popup" aria-label="Promotional video" role="region" aria-live="polite">
+  <header>
+    LiftUp Video
+    <button aria-label="Close video popup" id="close-video-popup">&times;</button>
+  </header>
+  <iframe src="Screen Recording 2025-01-06 195026.mp4" title="LiftUp Elevators promo" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+</div>
+<!-- WhatsApp floating icon -->
+<div id="whatsapp-float">
+  <button class="close-btn" aria-label="Close WhatsApp button" id="close-wa-float">&times;</button>
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp Chat" id="wa-open" />
+</div>
+<!-- WhatsApp Modal -->
+<div id="wa-modal">
+  <button class="wa-modal-close" id="close-wa-modal" aria-label="Close WhatsApp popup">&times;</button>
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" class="wa-logo-large" />
+  <label for="wa-name"><strong>Start WhatsApp Chat</strong></label>
+  <input id="wa-name" type="text" placeholder="Enter your name" autocomplete="off" />
+  <div id="wa-msg-preview"></div>
+  <button id="start-wa-chat" style="display: none">Chat on WhatsApp</button>
+</div>
+<!-- Enquiry popup -->
+<div id="enquiry-popup" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
+  <div class="popup-content">
+    <button aria-label="Close enquiry form" class="popup-close" id="close-enquiry">&times;</button>
+    <h3 id="enquiry-title">Get Your Free Quote</h3>
+    <form id="enquiryForm" novalidate>
+      <input type="text" name="name" placeholder="Your Name" required minlength="2" aria-label="Your Name" />
+      <input type="email" name="email" placeholder="Your Email" required aria-label="Your Email" />
+      <input type="tel" name="phone" placeholder="Your Phone Number" required pattern="^\d{10}$" maxlength="10" minlength="10" aria-label="Your Phone Number" />
+      <textarea name="message" rows="3" placeholder="Your Message" required minlength="10" aria-label="Your Message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <div id="enquiry-form-message" role="alert" aria-live="polite" style="margin-top: 0.8em;"></div>
+  </div>
+</div>
+<script>
+// Hamburger nav toggle for mobile
+document.getElementById('navbar-toggle').addEventListener('click', () => {
+  document.getElementById('navbar-menu').classList.toggle('show');
+});
+const mainMenuBtn = document.getElementById('mainmenu-toggle');
+const mainDropdown = document.getElementById('main-dropdown');
+mainMenuBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  let expanded = mainMenuBtn.getAttribute('aria-expanded') === 'true';
+  mainMenuBtn.setAttribute('aria-expanded', !expanded);
+  mainDropdown.classList.toggle('show');
+});
+const subMenuBtn = document.getElementById('services-toggle');
+const servicesSubmenu = document.getElementById('services-submenu');
+subMenuBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  let expanded = subMenuBtn.getAttribute('aria-expanded') === 'true';
+  subMenuBtn.setAttribute('aria-expanded', !expanded);
+  servicesSubmenu.classList.toggle('show');
+});
+document.addEventListener('click', () => {
+  mainDropdown.classList.remove('show');
+  mainMenuBtn.setAttribute('aria-expanded', false);
+  servicesSubmenu.classList.remove('show');
+  subMenuBtn.setAttribute('aria-expanded', false);
+});
+mainDropdown.addEventListener('click', e => e.stopPropagation());
+const navLinks = document.querySelectorAll('.dropdown-menu a, .site-name');
+window.addEventListener('scroll', () => {
+  let fromTop = window.scrollY + 90;
+  navLinks.forEach(link => {
+    const section = document.querySelector(link.getAttribute('href'));
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (section && section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+      link.classList.add('active');
+    }
+  });
+});
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    if (link.getAttribute('href').charAt(0) === '#') {
+      e.preventDefault();
+      let targetId = link.getAttribute('href');
+      let section = document.querySelector(targetId);
+      if (section) section.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('navbar-menu').classList.remove('show');
+      mainDropdown.classList.remove('show');
+      mainMenuBtn.setAttribute('aria-expanded', false);
+      servicesSubmenu.classList.remove('show');
+      subMenuBtn.setAttribute('aria-expanded', false);
+    }
+  });
+});
+
+// Phone number validation - allow only 10 digits (India), show correct feedback
+function validatePhone(phone) {
+  return /^\d{10}$/.test(phone.trim());
+}
+
+// Contact form validation
+document.getElementById('contactForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  let form = this, msg = document.getElementById('form-message');
+  const name = form.name.value.trim(), email = form.email.value.trim();
+  const phone = form.phone.value.trim(), message = form.message.value.trim();
+  if (!name || !email || !phone || !message) {
+    msg.textContent = 'All fields are required.';
+    msg.style.color = "#cc0000";
+    return;
+  }
+  if (!validatePhone(phone)) {
+    msg.textContent = "Phone number must be exactly 10 digits.";
+    msg.style.color = "#cc0000";
+    return;
+  }
+  const mailto = `mailto:busagani.ckk@gmail.com?subject=LiftUp%20Elevators%20Contact%20Request&body=Name:%20${encodeURIComponent(name)}%0AEmail:%20${encodeURIComponent(email)}%0APhone:%20${encodeURIComponent(phone)}%0AMessage:%0A${encodeURIComponent(message)}`;
+  window.open(mailto, '_blank');
+  msg.textContent = "✅ Thank you for reaching out! We'll contact you soon.";
+  msg.style.color = '#207027';
+  form.reset();
+});
+
+// Enquiry popup
+const enquiryPopup = document.getElementById('enquiry-popup');
+const enquiryCloseBtn = document.getElementById('close-enquiry');
+const enquiryForm = document.getElementById('enquiryForm');
+const enquiryFormMsg = document.getElementById('enquiry-form-message');
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    enquiryPopup.classList.add('active');
+    enquiryPopup.querySelector('input[name="name"]').focus();
+  }, 1000);
+});
+enquiryCloseBtn.addEventListener('click', () => {
+  enquiryPopup.classList.remove('active');
+});
+enquiryForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+  const name = enquiryForm.name.value.trim(), email = enquiryForm.email.value.trim();
+  const phone = enquiryForm.phone.value.trim(), message = enquiryForm.message.value.trim();
+  if (!name || !email || !phone || !message) {
+    enquiryFormMsg.textContent = 'All fields are required.';
+    enquiryFormMsg.style.color = "#cc0000";
+    return;
+  }
+  if (!validatePhone(phone)) {
+    enquiryFormMsg.textContent = "Phone number must be exactly 10 digits.";
+    enquiryFormMsg.style.color = "#cc0000";
+    return;
+  }
+  const mailto = `mailto:busagani.ckk@gmail.com?subject=LiftUp%20Elevators%20Quote%20Request&body=Name:%20${encodeURIComponent(name)}%0AEmail:%20${encodeURIComponent(email)}%0APhone:%20${encodeURIComponent(phone)}%0AMessage:%0A${encodeURIComponent(message)}`;
+  window.open(mailto, '_blank');
+  enquiryFormMsg.textContent = "✅ Thank you! Your enquiry was sent.";
+  enquiryFormMsg.style.color = '#207027';
+  enquiryForm.reset();
+  setTimeout(() => {
+    enquiryPopup.classList.remove('active');
+    enquiryFormMsg.textContent = '';
+  }, 3000);
+});
+
+// Video popup close
+document.getElementById('close-video-popup').addEventListener('click', () => {
+  document.getElementById('video-popup').style.display = 'none';
+});
+
+// WhatsApp floating logic
+const waFloat = document.getElementById('whatsapp-float');
+const waOpenBtn = document.getElementById('wa-open');
+const waModal = document.getElementById('wa-modal');
+const waCloseBtn = document.getElementById('close-wa-modal');
+const waFloatCloseBtn = document.getElementById('close-wa-float');
+const waNameInput = document.getElementById('wa-name');
+const waMsgPreview = document.getElementById('wa-msg-preview');
+const waStartBtn = document.getElementById('start-wa-chat');
+let waUserName = '';
+waOpenBtn.onclick = function () {
+  waModal.classList.add('active');
+  waNameInput.value = '';
+  waMsgPreview.style.display = 'none';
+  waStartBtn.style.display = 'none';
+  waNameInput.focus();
+};
+waCloseBtn.onclick = function () {
+  waModal.classList.remove('active');
+};
+waFloatCloseBtn.onclick = function () {
+  waFloat.style.display = 'none';
+  waModal.classList.remove('active');
+};
+waNameInput.oninput = function () {
+  waUserName = waNameInput.value.trim();
+  if (waUserName) {
+    let waMsg = `Hi ${waUserName}, I need a quote.`;
+    waMsgPreview.style.display = 'block';
+    waMsgPreview.textContent = waMsg;
+    waStartBtn.style.display = 'inline-block';
+  } else {
+    waMsgPreview.style.display = 'none';
+    waStartBtn.style.display = 'none';
+  }
+};
+waStartBtn.onclick = function () {
+  if (!waUserName) return;
+  let waMsg = encodeURIComponent(`Hi ${waUserName}, I need a quote.`);
+  let phone = '918374814405'; // Use full country code
+  window.open(`https://wa.me/${phone}?text=${waMsg}`, '_blank');
+  waModal.classList.remove('active');
+};
+
+// Auto-infinite carousels
+function setupInfiniteCarousel(carouselId, intervalMs = 3200) {
+  const carousel = document.getElementById(carouselId);
+  const leftBtn = carousel.parentElement.querySelector('.carousel-arrow.left');
+  const rightBtn = carousel.parentElement.querySelector('.carousel-arrow.right');
+  let isDragging = false, startX = 0, scrollLeft = 0;
+  const slidesLength = carousel.children.length;
+  let slideW = null;
+  function cloneSlides() {
+    for (let i = 0; i < slidesLength; i++) carousel.appendChild(carousel.children[i].cloneNode(true));
+    for (let i = slidesLength - 1; i >= 0; i--) carousel.insertBefore(carousel.children[i].cloneNode(true), carousel.firstChild);
+  }
+  cloneSlides();
+  setTimeout(() => {slideW = carousel.children[0].offsetWidth;carousel.scrollLeft = slidesLength * slideW;}, 100);
+  function next() { carousel.scrollBy({ left: slideW, behavior: 'smooth' }); setTimeout(checkReset, 410);}
+  function prev() { carousel.scrollBy({ left: -slideW, behavior: 'smooth' }); setTimeout(checkReset, 410);}
+  function checkReset() {
+    slideW = carousel.children[0].offsetWidth;
+    if (carousel.scrollLeft <= slideW * (slidesLength / 2)) {
+      carousel.scrollLeft += slideW * slidesLength;
+    } else if (carousel.scrollLeft >= slideW * (slidesLength * 1.5)) {
+      carousel.scrollLeft -= slideW * slidesLength;
+    }
+  }
+  rightBtn.addEventListener('click', next);
+  leftBtn.addEventListener('click', prev);
+  carousel.addEventListener('scroll', checkReset);
+  carousel.addEventListener('mousedown', (e) => {
+    isDragging = true; startX = e.pageX; scrollLeft = carousel.scrollLeft; carousel.style.cursor = 'grabbing';
+  });
+  carousel.addEventListener('mouseleave', () => {isDragging = false; carousel.style.cursor = 'grab';});
+  carousel.addEventListener('mouseup', () => {isDragging = false; carousel.style.cursor = 'grab';});
+  carousel.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const walk = (e.pageX - startX) * 2;
+    carousel.scrollLeft = scrollLeft - walk;
+  });
+  carousel.addEventListener('touchstart', function(e) {
+    isDragging = true; startX = e.touches[0].clientX; scrollLeft = carousel.scrollLeft;
+  });
+  carousel.addEventListener('touchmove', function(e) {
+    if (!isDragging) return;
+    const walk = (e.touches[0].clientX - startX) * 2;
+    carousel.scrollLeft = scrollLeft - walk;
+  });
+  carousel.addEventListener('touchend', () => {isDragging = false;});
+  window.addEventListener('load', () => {setTimeout(() => {slideW = carousel.children[0].offsetWidth;carousel.scrollLeft = slidesLength * slideW;}, 100);});
+  let auto = setInterval(() => next(), intervalMs);
+  carousel.addEventListener('mouseenter', () => clearInterval(auto));
+  carousel.addEventListener('mouseleave', () => {auto = setInterval(() => next(), intervalMs);});
+}
+setupInfiniteCarousel('services-carousel', 3700);
+setupInfiniteCarousel('testimonials-carousel', 4300);
+</script>
+</body>
+</html>
